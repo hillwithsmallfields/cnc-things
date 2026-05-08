@@ -18,28 +18,35 @@ speaker_tips_diameter = 74;
 terminals_width = 32;
 terminals_depth = 12;
 
+module screw_holes(spacing) {
+     translate([-spacing/2, -spacing/2]) circle(d=screw_hole_diameter, $fn=36);
+     translate([-spacing/2, spacing/2]) circle(d=screw_hole_diameter, $fn=36);
+     translate([spacing/2, -spacing/2]) circle(d=screw_hole_diameter, $fn=36);
+     translate([spacing/2, spacing/2]) circle(d=screw_hole_diameter, $fn=36);
+}
+
 module standoff_plate() {
      difference() {
           circle(d=rim_diameter, $fn=circle_steps);
           circle(d=speaker_hole_diameter, $fn=circle_steps);
           translate([-terminals_width/2, speaker_hole_diameter/2 - terminals_depth/2]) square([terminals_width, terminals_depth]);
-          translate([-screw_hole_spacing/2, -screw_hole_spacing/2]) circle(d=screw_hole_diameter);
-          translate([-screw_hole_spacing/2, screw_hole_spacing/2]) circle(d=screw_hole_diameter);
-          translate([screw_hole_spacing/2, -screw_hole_spacing/2]) circle(d=screw_hole_diameter);
-          translate([screw_hole_spacing/2, screw_hole_spacing/2]) circle(d=screw_hole_diameter);
+          screw_holes(screw_hole_spacing);
      }
 }
 
 module spacer_plate() {
-     union() {
-          difference() {
-               circle(d=rim_diameter, $fn=circle_steps);
-               translate([-enclosing_square_size/2, -enclosing_square_size/2]) square([enclosing_square_size, enclosing_square_size]);
+     difference() {
+          union() {
+               difference() {
+                    circle(d=rim_diameter, $fn=circle_steps);
+                    translate([-enclosing_square_size/2, -enclosing_square_size/2]) square([enclosing_square_size, enclosing_square_size]);
+               }
+               difference() {
+                    circle(d=rim_diameter, $fn=circle_steps);
+                    circle(d=speaker_tips_diameter, $fn=circle_steps);
+               }
           }
-          difference() {
-               circle(d=rim_diameter, $fn=circle_steps);
-               circle(d=speaker_tips_diameter, $fn=circle_steps);
-          }
+          rotate(45) screw_holes(48);
      }
 }
 
@@ -58,4 +65,4 @@ module face_plate() {
 /*      /\* cut this one from thin ply *\/ */
 /*      spacer_plate(); */
 /* } */
-face_plate();
+spacer_plate();
