@@ -1,7 +1,7 @@
 /* plastic piece to push power button */
 
 panel_depth = 25;
-protrusion = 5;
+protrusion = 15;
 
 length = panel_depth + protrusion;
 

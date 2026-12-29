@@ -2,8 +2,8 @@
 blank_real_length = 1000;
 blank_real_width = 145;
 /* leave a bit for inaccuracy of aligning it in the laser cutter */
-blank_length = blank_real_length - 4*5;
-blank_width = blank_real_width - 4;
+blank_length = blank_real_length - 40;
+blank_width = blank_real_width - 10;
 thickness = 12;
 
 edge = .1;                       /* to separate the sections, so they don't union together */
@@ -100,10 +100,11 @@ module ladle_holder_3d() {
      color("yellow") side_3d(270);
 }
 
-/* ladle_holder_2d(); */
-ladle_holder_3d();
+/* rotate(-90) scale([-1, 1]) ladle_holder_2d(); */
+ladle_holder_2d();
+/* ladle_holder_3d(); */
 
 /* translate([width, width]) base_2d(); */
-/* rotate(90) side_2d(); */
+/* rotate(90) scale([1,-1]) side_2d(); */
 /* base_2d(); */
 /* scale([0.25, 0.25]) side_2d(); */
